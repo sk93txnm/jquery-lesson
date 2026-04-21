@@ -88,12 +88,12 @@
   <script>
     function filterList() {
       const selected = $('.select').val();
+      if (selected === 'all') {
+        $('.list li').show();
+        return;
+      }
       $('.list li').each(function () {
         const category = $(this).data('category-type');
-        if (selected === 'all') {
-          $(this).show();
-          return;
-        }
         if (selected === category) {
           $(this).show();
         } else {
